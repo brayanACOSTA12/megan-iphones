@@ -7,7 +7,7 @@ public_folder: ""
 
 collections:
   - name: "catalogo"
-    label: "Catálogo"
+    label: "Catálogo de iPhones"
     files:
       - name: "productos"
         label: "Lista de Productos"
@@ -27,4 +27,4 @@ collections:
                   - {label: "Detalle", name: "detalle", widget: "string"}
                   - {label: "Precio", name: "precio", widget: "string"}
                   - {label: "Foto", name: "foto", widget: "image"}
-                  - {label: "Disponible", name: "disponible", widget: "boolean", default: true}
+                  - {label: "Disponible", name: "disponible", widget: "boolean"}
