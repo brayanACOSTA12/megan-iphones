@@ -1,0 +1,48 @@
+[
+  {
+    "titulo": "iPhone 11",
+    "subtitulo": "El clásico que sigue rindiendo",
+    "items": [
+      {
+        "nombre": "iPhone 11 - Púrpura",
+        "detalle": "128 GB • Batería 85% • Caja y cable",
+        "precio": "$850.000",
+        "foto": "iphone11.jpg",
+        "disponible": true
+      },
+      {
+        "nombre": "iPhone 11 - Blanco",
+        "detalle": "64 GB • Batería 90% • Solo equipo",
+        "precio": "$750.000",
+        "foto": "iphone11.jpg",
+        "disponible": true
+      }
+    ]
+  },
+  {
+    "titulo": "iPhone 15",
+    "subtitulo": "Dynamic Island y cámara de 48MP",
+    "items": [
+      {
+        "nombre": "iPhone 15 - Verde",
+        "detalle": "128 GB • Batería 100% • Nuevo",
+        "precio": "$2.500.000",
+        "foto": "iphone15.jpg",
+        "disponible": true
+      }
+    ]
+  },
+  {
+    "titulo": "iPhone 17",
+    "subtitulo": "Lo último de Apple",
+    "items": [
+      {
+        "nombre": "iPhone 17 - Titanio",
+        "detalle": "256 GB • Batería 100% • Precintado",
+        "precio": "$4.500.000",
+        "foto": "iphone17.jpg",
+        "disponible": false
+      }
+    ]
+  }
+]
