@@ -1,0 +1,13 @@
+{
+  "titulo": "iPhone 15",
+  "subtitulo": "Dynamic Island y cámara de 48MP",
+  "items": [
+    {
+      "nombre": "iPhone 15 - Verde",
+      "detalle": "128 GB • Batería 100% • Nuevo",
+      "precio": "$2.500.000",
+      "foto": "iphone15.jpg",
+      "disponible": true
+    }
+  ]
+}
