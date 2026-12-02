@@ -1,0 +1,13 @@
+{
+  "titulo": "iPhone 17",
+  "subtitulo": "Lo último de Apple",
+  "items": [
+    {
+      "nombre": "iPhone 17 - Titanio",
+      "detalle": "256 GB • Batería 100% • Precintado",
+      "precio": "$4.500.000",
+      "foto": "iphone17.jpg",
+      "disponible": false
+    }
+  ]
+}
