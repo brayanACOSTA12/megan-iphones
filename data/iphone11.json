@@ -1,0 +1,20 @@
+{
+  "titulo": "iPhone 11",
+  "subtitulo": "El clásico que sigue rindiendo",
+  "items": [
+    {
+      "nombre": "iPhone 11 - Púrpura",
+      "detalle": "128 GB • Batería 85% • Caja y cable",
+      "precio": "$850.000",
+      "foto": "iphone11.jpg",
+      "disponible": true
+    },
+    {
+      "nombre": "iPhone 11 - Blanco",
+      "detalle": "64 GB • Batería 90% • Solo equipo",
+      "precio": "$750.000",
+      "foto": "iphone11.jpg",
+      "disponible": true
+    }
+  ]
+}
