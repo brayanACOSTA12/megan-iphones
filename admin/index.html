@@ -4,27 +4,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Panel de Megan</title>
-    <!-- Este script de Decap CMS carga la interfaz -->
-    <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
-    <!-- Este script maneja la autenticación con Netlify Identity -->
-    <script type="module">
-      import { handleAuthCallback, acceptInvite } from 'https://esm.sh/@netlify/identity';
-
-      // Esto procesa el token de la invitación
-      handleAuthCallback().then(async (result) => {
-        if (result?.type === 'invite' && result.token) {
-          // Si es una invitación, pedimos la contraseña y creamos la cuenta
-          const password = prompt("Crea una contraseña para tu cuenta:");
-          if (password) {
-            await acceptInvite(result.token, password);
-            alert("¡Cuenta creada! Ahora puedes iniciar sesión.");
-            window.location.href = '/admin'; // Recargar para mostrar el login
-          }
-        }
-      });
-    </script>
+    <!-- Widget de Netlify Identity -->
+    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
   </head>
   <body>
-    <!-- El widget de login de Decap CMS se cargará aquí -->
+    <!-- Script de Decap CMS -->
+    <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
   </body>
 </html>
