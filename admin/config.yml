@@ -6,25 +6,20 @@ media_folder: ""
 public_folder: ""
 
 collections:
-  - name: "catalogo"
+  - name: "modelos"
     label: "Catálogo de iPhones"
-    files:
-      - name: "productos"
-        label: "Lista de Productos"
-        file: "productos.json"
+    folder: "data" 
+    create: true
+    slug: "{{fields.titulo}}"
+    fields:
+      - {label: "Título del Modelo", name: "titulo", widget: "string"}
+      - {label: "Subtítulo", name: "subtitulo", widget: "string"}
+      - label: "Colores / Versiones"
+        name: "items"
+        widget: "list"
         fields:
-          - label: "Modelos"
-            name: "productos"
-            widget: "list"
-            fields:
-              - {label: "Título del Modelo", name: "titulo", widget: "string"}
-              - {label: "Subtítulo", name: "subtitulo", widget: "string"}
-              - label: "Colores / Versiones"
-                name: "items"
-                widget: "list"
-                fields:
-                  - {label: "Nombre", name: "nombre", widget: "string"}
-                  - {label: "Detalle", name: "detalle", widget: "string"}
-                  - {label: "Precio", name: "precio", widget: "string"}
-                  - {label: "Foto", name: "foto", widget: "image"}
-                  - {label: "Disponible", name: "disponible", widget: "boolean"}
+          - {label: "Nombre", name: "nombre", widget: "string"}
+          - {label: "Detalle", name: "detalle", widget: "string"}
+          - {label: "Precio", name: "precio", widget: "string"}
+          - {label: "Foto", name: "foto", widget: "image"}
+          - {label: "Disponible", name: "disponible", widget: "boolean"}
