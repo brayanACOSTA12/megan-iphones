@@ -7,12 +7,9 @@
 <style>
   body { font-family: system-ui, sans-serif; margin: 0; background: #f5f5f7; color: #1d1d1f; }
   header { background: #fff; text-align: center; padding: 20px; border-bottom: 1px solid #ddd; }
-  
-  /* Estilos para las categorías (Títulos de sección) */
   .seccion { max-width: 1100px; margin: 40px auto 10px auto; padding: 0 20px; border-bottom: 2px solid #1d1d1f; padding-bottom: 5px; }
   .seccion h2 { font-size: 1.8rem; margin: 0; }
   .seccion p { margin: 5px 0 0 0; color: #666; font-size: 0.95rem; }
-
   .grid { display: grid; gap: 20px; padding: 20px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); max-width: 1100px; margin: auto; }
   .card { background: #fff; border-radius: 14px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,.08); display: flex; flex-direction: column; }
   .card img { width: 100%; height: 220px; object-fit: contain; border-radius: 8px; background: #fafafa; padding: 10px; }
@@ -33,102 +30,50 @@
   <p>Equipos seleccionados, escríbeme por WhatsApp</p>
 </header>
 
-<!-- Aquí es donde se va a inyectar todo el catálogo automáticamente -->
 <main id="catalogo-completo"></main>
 
 <script>
   const WHATSAPP = "573204281774"; 
 
-  // AQUÍ ESTÁ LA MAGIA: Agrupamos por modelo.
-  // Cada "bloque" tiene un titulo y una lista de "items" (las variantes/colores).
-  const catalogo = [
-    {
-      titulo: "iPhone 11",
-      subtitulo: "El clásico que sigue rindiendo",
-      items: [
-        {
-          nombre: "iPhone 11 - Púrpura",
-          detalle: "128 GB • Batería 85% • Caja y cable",
-          precio: "$850.000",
-          foto: "iphone11.jpg", // Tu foto actual
-          disponible: true
-        },
-        {
-          nombre: "iPhone 11 - Blanco",
-          detalle: "64 GB • Batería 90% • Solo equipo",
-          precio: "$750.000",
-          foto: "iphone11.jpg", // Puedes poner otra foto si tienes
-          disponible: true
-        }
-      ]
-    },
-    {
-      titulo: "iPhone 15",
-      subtitulo: "Dynamic Island y cámara de 48MP",
-      items: [
-        {
-          nombre: "iPhone 15 - Verde",
-          detalle: "128 GB • Batería 100% • Nuevo",
-          precio: "$2.500.000",
-          foto: "iphone15.jpg",
-          disponible: true
-        }
-      ]
-    },
-    {
-      titulo: "iPhone 17",
-      subtitulo: "Lo último de Apple",
-      items: [
-        {
-          nombre: "iPhone 17 - Titanio",
-          detalle: "256 GB • Batería 100% • Precintado",
-          precio: "$4.500.000",
-          foto: "iphone17.jpg",
-          disponible: false // Este está agotado
-        }
-      ]
-    }
-  ];
+  // Ahora en lugar de tener la lista aquí, la cargamos desde productos.json
+  fetch('productos.json')
+    .then(response => response.json())
+    .then(catalogo => {
+      const contenedorPrincipal = document.getElementById("catalogo-completo");
 
-  const contenedorPrincipal = document.getElementById("catalogo-completo");
+      catalogo.forEach(seccion => {
+        const divSeccion = document.createElement("div");
+        divSeccion.className = "seccion";
+        divSeccion.innerHTML = `
+          <h2>${seccion.titulo}</h2>
+          <p>${seccion.subtitulo}</p>
+        `;
+        contenedorPrincipal.appendChild(divSeccion);
 
-  // Recorremos cada modelo (iPhone 11, 15, 17...)
-  catalogo.forEach(seccion => {
-    
-    // 1. Creamos el título de la sección
-    const divSeccion = document.createElement("div");
-    divSeccion.className = "seccion";
-    divSeccion.innerHTML = `
-      <h2>${seccion.titulo}</h2>
-      <p>${seccion.subtitulo}</p>
-    `;
-    contenedorPrincipal.appendChild(divSeccion);
+        const grid = document.createElement("div");
+        grid.className = "grid";
 
-    // 2. Creamos la cuadrícula para los colores de ese modelo
-    const grid = document.createElement("div");
-    grid.className = "grid";
+        seccion.items.forEach(p => {
+          const texto = `Hola Megan, me interesa el ${p.nombre} (${p.detalle}).`;
+          const link = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
 
-    // 3. Recorremos los colores/versiones de ese modelo
-    seccion.items.forEach(p => {
-      const texto = `Hola Megan, me interesa el ${p.nombre} (${p.detalle}).`;
-      const link = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
+          const card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML = `
+            <img src="${p.foto}" alt="${p.nombre}">
+            <h3>${p.nombre}</h3>
+            <span class="estado ${p.disponible ? "disponible" : "agotado"}">${p.disponible ? "Disponible" : "Agotado"}</span>
+            <div class="desc">${p.detalle}</div>
+            <div class="precio">${p.precio}</div>
+            <a class="btn ${p.disponible ? "" : "disabled"}" href="${link}" target="_blank">Contactar a Megan</a>
+          `;
+          grid.appendChild(card);
+        });
 
-      const card = document.createElement("div");
-      card.className = "card";
-      card.innerHTML = `
-        <img src="${p.foto}" alt="${p.nombre}">
-        <h3>${p.nombre}</h3>
-        <span class="estado ${p.disponible ? "disponible" : "agotado"}">${p.disponible ? "Disponible" : "Agotado"}</span>
-        <div class="desc">${p.detalle}</div>
-        <div class="precio">${p.precio}</div>
-        <a class="btn ${p.disponible ? "" : "disabled"}" href="${link}" target="_blank">Contactar a Megan</a>
-      `;
-      grid.appendChild(card);
-    });
-
-    // Agregamos la cuadrícula al contenedor principal
-    contenedorPrincipal.appendChild(grid);
-  });
+        contenedorPrincipal.appendChild(grid);
+      });
+    })
+    .catch(error => console.error('Error cargando los productos:', error));
 </script>
 </body>
 </html>
